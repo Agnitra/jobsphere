@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Badge from '@/components/ui/Badge';
-import Button from '@/components/ui/Button';
+import { buttonVariants } from '@/components/ui/Button';
 import RelativeTime from '@/components/common/RelativeTime';
 import { useMyPostedJobs } from '@/lib/hooks/useJobs';
 
@@ -16,8 +16,8 @@ export default function RecruiterJobsPage() {
           <h1 className="text-2xl font-bold text-foreground">Posted Jobs</h1>
           <p className="mt-1 text-muted-foreground">Manage the roles your team has published.</p>
         </div>
-        <Link href="/dashboard/recruiter/post">
-          <Button>Post New Job</Button>
+        <Link href="/dashboard/recruiter/post" className={buttonVariants()}>
+          Post New Job
         </Link>
       </div>
 
