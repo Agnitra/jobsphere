@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Briefcase, Home, Search } from 'lucide-react';
-import Button from '@/components/ui/Button';
+import { buttonVariants } from '@/components/ui/Button';
 
 export default function NotFound() {
   return (
@@ -24,13 +24,13 @@ export default function NotFound() {
       </p>
 
       <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row">
-        <Link href="/">
-          <Button leftIcon={<Home className="h-4 w-4" />}>Go Home</Button>
+        <Link href="/" className={buttonVariants()}>
+          <Home className="h-4 w-4 mr-2" />
+          Go Home
         </Link>
-        <Link href="/jobs">
-          <Button variant="outline" leftIcon={<Search className="h-4 w-4" />}>
-            Browse Jobs
-          </Button>
+        <Link href="/jobs" className={buttonVariants({ variant: 'outline' })}>
+          <Search className="h-4 w-4 mr-2" />
+          Browse Jobs
         </Link>
       </div>
     </div>

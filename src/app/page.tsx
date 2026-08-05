@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import JobCard from '@/components/jobs/JobCard';
-import Button from '@/components/ui/Button';
+import { buttonVariants } from '@/components/ui/Button';
 import { Job } from '@/types';
 import { serverApiGet } from '@/lib/api/server';
 import {
@@ -78,15 +78,12 @@ export default async function HomePage() {
             </p>
 
             <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-              <Link href="/jobs">
-                <Button size="lg" rightIcon={<ArrowRight className="h-5 w-5" />}>
-                  Browse All Jobs
-                </Button>
+              <Link href="/jobs" className={buttonVariants({ size: 'lg' })}>
+                Browse All Jobs
+                <ArrowRight className="h-5 w-5" />
               </Link>
-              <Link href="/register">
-                <Button variant="outline" size="lg">
-                  Post a Job
-                </Button>
+              <Link href="/register" className={buttonVariants({ variant: 'outline', size: 'lg' })}>
+                Post a Job
               </Link>
             </div>
 
@@ -101,10 +98,8 @@ export default async function HomePage() {
                 <Search className="h-4 w-4 shrink-0 text-muted" />
                 <span className="text-sm text-muted">Search jobs, skills, companies...</span>
               </div>
-              <Link href="/jobs">
-                <Button size="sm" className="h-full px-5">
-                  Search
-                </Button>
+              <Link href="/jobs" className={buttonVariants({ size: 'sm', className: 'h-full px-5' })}>
+                Search
               </Link>
             </div>
             <p className="mt-3 text-center text-xs text-slate-600">
@@ -150,10 +145,9 @@ export default async function HomePage() {
           </div>
 
           <div className="mt-8 flex justify-center sm:hidden">
-            <Link href="/jobs">
-              <Button variant="outline" rightIcon={<ArrowRight className="h-4 w-4" />}>
-                View all jobs
-              </Button>
+            <Link href="/jobs" className={buttonVariants({ variant: 'outline' })}>
+              View all jobs
+              <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
@@ -196,23 +190,17 @@ export default async function HomePage() {
               Join 2 million professionals already using Jobsphere.
             </p>
             <div className="relative mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-              <Link href="/register">
-                <Button
-                  variant="secondary"
-                  size="lg"
-                  className="border-0 bg-background text-violet-700 shadow-none hover:bg-muted"
-                >
-                  Create Free Account
-                </Button>
+              <Link
+                href="/register"
+                className={buttonVariants({ variant: 'secondary', size: 'lg', className: 'border-0 bg-background text-violet-700 shadow-none hover:bg-muted' })}
+              >
+                Create Free Account
               </Link>
-              <Link href="/jobs">
-                <Button
-                  variant="ghost"
-                  size="lg"
-                  className="text-violet-200 hover:bg-background/10 hover:text-foreground"
-                >
-                  Browse Jobs
-                </Button>
+              <Link
+                href="/jobs"
+                className={buttonVariants({ variant: 'ghost', size: 'lg', className: 'text-violet-200 hover:bg-background/10 hover:text-foreground' })}
+              >
+                Browse Jobs
               </Link>
             </div>
           </div>

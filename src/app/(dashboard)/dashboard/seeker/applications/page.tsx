@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Badge from '@/components/ui/Badge';
-import Button from '@/components/ui/Button';
+import Button, { buttonVariants } from '@/components/ui/Button';
 import RelativeTime from '@/components/common/RelativeTime';
 import { useMyApplications, useWithdrawApplication } from '@/lib/hooks/useApplications';
 import { Briefcase, MapPin, ExternalLink, Trash2 } from 'lucide-react';
@@ -41,8 +41,8 @@ export default function ApplicationsPage() {
           <Briefcase className="mx-auto mb-4 h-12 w-12 text-slate-600" />
           <p className="text-lg font-medium text-muted-foreground">No applications yet</p>
           <p className="mt-2 text-sm text-muted">Start applying to jobs to see them here.</p>
-          <Link href="/jobs" className="mt-6">
-            <Button variant="outline">Browse Jobs</Button>
+          <Link href="/jobs" className={buttonVariants({ variant: 'outline', className: 'mt-6' })}>
+            Browse Jobs
           </Link>
         </div>
       ) : (
@@ -88,14 +88,12 @@ export default function ApplicationsPage() {
               </div>
 
               <div className="mt-4 flex items-center justify-between border-t border-border pt-4">
-                <Link href={`/jobs/${application.job.id}`}>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    leftIcon={<ExternalLink className="h-3.5 w-3.5" />}
-                  >
-                    View Job
-                  </Button>
+                <Link
+                  href={`/jobs/${application.job.id}`}
+                  className={buttonVariants({ variant: 'ghost', size: 'sm' })}
+                >
+                  <ExternalLink className="h-3.5 w-3.5 mr-1.5" />
+                  View Job
                 </Link>
                 {application.status !== 'withdrawn' && application.status !== 'rejected' && (
                   <Button

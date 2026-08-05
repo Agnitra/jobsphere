@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import Button from '@/components/ui/Button';
+import { buttonVariants } from '@/components/ui/Button';
 
 interface ContentPlaceholderProps {
   title: string;
@@ -24,11 +24,11 @@ export default function ContentPlaceholder({
         <h1 className="text-3xl font-bold text-foreground">{title}</h1>
         <p className="mt-3 text-muted-foreground">{description}</p>
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Link href={primaryHref}>
-            <Button>{primaryLabel}</Button>
+          <Link href={primaryHref} className={buttonVariants()}>
+            {primaryLabel}
           </Link>
-          <Link href={secondaryHref}>
-            <Button variant="outline">{secondaryLabel}</Button>
+          <Link href={secondaryHref} className={buttonVariants({ variant: 'outline' })}>
+            {secondaryLabel}
           </Link>
         </div>
       </div>
