@@ -1,36 +1,349 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+ 📖 Overview
 
-## Getting Started
+JobSphere is a modern full-stack job portal designed to simplify recruitment and job searching. It provides an intuitive experience for candidates, recruiters, and administrators while leveraging Supabase for authentication, database, storage, and real-time capabilities.
 
-First, run the development server:
+The platform focuses on:
+
+- Fast Job Discovery
+- Secure Authentication
+- Resume Management
+- AI-ready Architecture
+- Recruiter Dashboard
+- Admin Controls
+- Real-time Notifications
+- Responsive User Experience
+
+---
+
+# ✨ Features
+
+## 👨‍💻 Job Seeker
+
+- Secure Sign Up/Login
+- OAuth Authentication
+- Complete User Profile
+- Resume Upload
+- Resume Management
+- Apply to Jobs
+- Save Jobs
+- Bookmark Companies
+- Job Alerts
+- Search Jobs
+- Advanced Filters
+- View Application Status
+- Personalized Dashboard
+- Notification Center
+
+---
+
+## 🏢 Recruiter
+
+- Company Profile
+- Create Jobs
+- Edit Jobs
+- Delete Jobs
+- Manage Applicants
+- Resume Review
+- Company Dashboard
+- Hiring Analytics
+- Candidate Shortlisting
+
+---
+
+## 🛠 Admin
+
+- User Management
+- Recruiter Verification
+- Company Approval
+- Job Moderation
+- Reports Dashboard
+- Analytics
+- Platform Monitoring
+
+---
+
+# 🏗 Architecture
+
+```
+                    Internet
+                        │
+                Next.js Frontend
+                        │
+         ┌──────────────┼──────────────┐
+         │              │              │
+         │              │              │
+ Supabase Auth    PostgreSQL DB   Storage
+         │              │              │
+         └──────────────┼──────────────┘
+                        │
+               Edge Functions
+                        │
+               Email / AI Services
+```
+
+---
+
+# 🧩 Tech Stack
+
+## Frontend
+
+- Next.js 16
+- React 19
+- TypeScript
+- Tailwind CSS
+- Shadcn UI
+- React Hook Form
+- Zod
+- TanStack Query
+- Zustand
+
+---
+
+## Backend
+
+- Supabase
+- PostgreSQL
+- Edge Functions
+- Row Level Security (RLS)
+- Supabase Auth
+- Supabase Storage
+
+---
+
+## DevOps
+
+- Vercel
+- GitHub Actions
+- ESLint
+- Prettier
+- Husky
+- Docker (Optional)
+
+---
+
+# 📂 Project Structure
+
+```
+jobsphere/
+
+├── app/
+│
+├── components/
+│
+├── hooks/
+│
+├── lib/
+│
+├── services/
+│
+├── supabase/
+│
+├── types/
+│
+├── public/
+│
+├── middleware.ts
+│
+├── package.json
+│
+└── README.md
+```
+
+---
+
+# 🚀 Installation
+
+Clone the repository
+
+```bash
+git clone https://github.com/agnitra/jobsphere.git
+```
+
+Move into project
+
+```bash
+cd jobsphere
+```
+
+Install dependencies
+
+```bash
+npm install
+```
+
+Start development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Build production
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Run production
 
-## Learn More
+```bash
+npm start
+```
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# ⚙ Environment Variables
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Create
 
-## Deploy on Vercel
+```
+.env.local
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Example
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```env
+NEXT_PUBLIC_SUPABASE_URL=
+
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+
+SUPABASE_SERVICE_ROLE_KEY=
+
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+
+DATABASE_URL=
+
+RESEND_API_KEY=
+
+OPENAI_API_KEY=
+```
+
+---
+
+# 🗄 Database
+
+Production PostgreSQL using Supabase.
+
+Major tables include:
+
+- profiles
+- users
+- companies
+- recruiters
+- jobs
+- applications
+- resumes
+- saved_jobs
+- notifications
+- skills
+- experiences
+- educations
+- bookmarks
+- interviews
+- audit_logs
+
+---
+
+# 🔐 Security
+
+- Row Level Security
+- JWT Authentication
+- OAuth Login
+- Secure Cookies
+- SQL Injection Protection
+- XSS Protection
+- CSRF Protection
+- Input Validation
+- File Validation
+- Rate Limiting
+
+---
+
+# 📈 Performance
+
+- Server Components
+- Image Optimization
+- Code Splitting
+- Lazy Loading
+- Infinite Scroll
+- Query Caching
+- Edge Functions
+- CDN Deployment
+
+---
+
+# 🤖 Future AI Features
+
+- AI Resume Analyzer
+- Resume Score
+- ATS Compatibility
+- AI Job Matching
+- AI Cover Letter Generator
+- AI Interview Questions
+- AI Career Roadmap
+- AI Salary Prediction
+
+---
+
+# 📋 Development Workflow
+
+```
+Feature Branch
+        │
+        ▼
+Development
+        │
+        ▼
+Pull Request
+        │
+        ▼
+Code Review
+        │
+        ▼
+Testing
+        │
+        ▼
+Production
+```
+
+---
+
+# 🧪 Testing
+
+Run unit tests
+
+```bash
+npm test
+```
+
+Run lint
+
+```bash
+npm run lint
+```
+
+Type check
+
+```bash
+npm run type-check
+```
+
+---
+
+# 📌 Roadmap
+
+- [x] Authentication
+- [x] User Dashboard
+- [x] Recruiter Dashboard
+- [x] Job Posting
+- [x] Applications
+- [x] Resume Upload
+- [ ] AI Resume Review
+- [ ] AI Job Matching
+- [ ] Resume Score
+- [ ] Interview Scheduler
+- [ ] Email Notifications
+- [ ] Mobile App
+- [ ] Analytics Dashboard
+
+---
+
