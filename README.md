@@ -1,349 +1,170 @@
- 📖 Overview
-
-JobSphere is a modern full-stack job portal designed to simplify recruitment and job searching. It provides an intuitive experience for candidates, recruiters, and administrators while leveraging Supabase for authentication, database, storage, and real-time capabilities.
-
-The platform focuses on:
-
-- Fast Job Discovery
-- Secure Authentication
-- Resume Management
-- AI-ready Architecture
-- Recruiter Dashboard
-- Admin Controls
-- Real-time Notifications
-- Responsive User Experience
-
----
-
-# ✨ Features
-
-## 👨‍💻 Job Seeker
-
-- Secure Sign Up/Login
-- OAuth Authentication
-- Complete User Profile
-- Resume Upload
-- Resume Management
-- Apply to Jobs
-- Save Jobs
-- Bookmark Companies
-- Job Alerts
-- Search Jobs
-- Advanced Filters
-- View Application Status
-- Personalized Dashboard
-- Notification Center
-
----
-
-## 🏢 Recruiter
-
-- Company Profile
-- Create Jobs
-- Edit Jobs
-- Delete Jobs
-- Manage Applicants
-- Resume Review
-- Company Dashboard
-- Hiring Analytics
-- Candidate Shortlisting
-
----
-
-## 🛠 Admin
-
-- User Management
-- Recruiter Verification
-- Company Approval
-- Job Moderation
-- Reports Dashboard
-- Analytics
-- Platform Monitoring
-
----
-
-# 🏗 Architecture
-
-```
-                    Internet
-                        │
-                Next.js Frontend
-                        │
-         ┌──────────────┼──────────────┐
-         │              │              │
-         │              │              │
- Supabase Auth    PostgreSQL DB   Storage
-         │              │              │
-         └──────────────┼──────────────┘
-                        │
-               Edge Functions
-                        │
-               Email / AI Services
-```
-
----
-
-# 🧩 Tech Stack
-
-## Frontend
-
-- Next.js 16
-- React 19
-- TypeScript
-- Tailwind CSS
-- Shadcn UI
-- React Hook Form
-- Zod
-- TanStack Query
-- Zustand
-
----
-
-## Backend
-
-- Supabase
-- PostgreSQL
-- Edge Functions
-- Row Level Security (RLS)
-- Supabase Auth
-- Supabase Storage
-
----
-
-## DevOps
-
-- Vercel
-- GitHub Actions
-- ESLint
-- Prettier
-- Husky
-- Docker (Optional)
-
----
-
-# 📂 Project Structure
-
-```
-jobsphere/
-
-├── app/
-│
-├── components/
-│
-├── hooks/
-│
-├── lib/
-│
-├── services/
-│
-├── supabase/
-│
-├── types/
-│
-├── public/
-│
-├── middleware.ts
-│
-├── package.json
-│
-└── README.md
-```
-
----
-
-# 🚀 Installation
-
-Clone the repository
-
-```bash
-git clone https://github.com/agnitra/jobsphere.git
-```
-
-Move into project
-
-```bash
-cd jobsphere
-```
-
-Install dependencies
-
-```bash
-npm install
-```
-
-Start development server
-
-```bash
-npm run dev
-```
-
-Build production
-
-```bash
-npm run build
-```
-
-Run production
-
-```bash
-npm start
-```
-
----
-
-# ⚙ Environment Variables
-
-Create
-
-```
-.env.local
-```
-
-Example
-
-```env
-NEXT_PUBLIC_SUPABASE_URL=
-
-NEXT_PUBLIC_SUPABASE_ANON_KEY=
-
-SUPABASE_SERVICE_ROLE_KEY=
-
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
-
-DATABASE_URL=
-
-RESEND_API_KEY=
-
-OPENAI_API_KEY=
-```
-
----
-
-# 🗄 Database
-
-Production PostgreSQL using Supabase.
-
-Major tables include:
-
-- profiles
-- users
-- companies
-- recruiters
-- jobs
-- applications
-- resumes
-- saved_jobs
-- notifications
-- skills
-- experiences
-- educations
-- bookmarks
-- interviews
-- audit_logs
-
----
-
-# 🔐 Security
-
-- Row Level Security
-- JWT Authentication
-- OAuth Login
-- Secure Cookies
-- SQL Injection Protection
-- XSS Protection
-- CSRF Protection
-- Input Validation
-- File Validation
-- Rate Limiting
-
----
-
-# 📈 Performance
-
-- Server Components
-- Image Optimization
-- Code Splitting
-- Lazy Loading
-- Infinite Scroll
-- Query Caching
-- Edge Functions
-- CDN Deployment
-
----
-
-# 🤖 Future AI Features
-
-- AI Resume Analyzer
-- Resume Score
-- ATS Compatibility
-- AI Job Matching
-- AI Cover Letter Generator
-- AI Interview Questions
-- AI Career Roadmap
-- AI Salary Prediction
-
----
-
-# 📋 Development Workflow
-
-```
-Feature Branch
-        │
-        ▼
+🌟 About the Project
+
+JobSphere is a full-stack, production-oriented job portal inspired by platforms such as LinkedIn, Indeed, and Wellfound.
+
+The project demonstrates my ability to design and develop scalable web applications using modern frontend engineering practices, robust backend architecture, secure authentication, relational database design, and responsive UI development.
+
+This repository showcases skills expected from a Frontend Engineer while also demonstrating full-stack development capabilities.
+
+🎯 Why I Built This
+
+As a Computer Science Engineering student, I wanted to build more than a CRUD application.
+
+My goal was to create a project that reflects real-world software engineering practices including:
+
+Production-grade folder structure
+Secure authentication
+Database normalization
+Responsive UI
+API integration
+State management
+Performance optimization
+Clean component architecture
+Scalable backend design
+✨ Key Features
+👨‍💻 Job Seekers
+Secure Authentication
+Profile Management
+Resume Upload
+Job Search
+Advanced Filters
+Save Jobs
+Apply for Jobs
+Track Applications
+Personalized Dashboard
+🏢 Recruiters
+Company Dashboard
+Post Jobs
+Manage Listings
+View Applicants
+Candidate Management
+Hiring Analytics
+🛡 Administrator
+User Management
+Recruiter Verification
+Job Moderation
+Reports & Analytics
+🛠 Tech Stack
+Frontend
+Next.js 16 (App Router)
+React
+TypeScript
+Tailwind CSS
+React Hook Form
+Zod
+TanStack Query
+Zustand
+Backend
+Supabase
+PostgreSQL
+Row Level Security (RLS)
+Edge Functions
+REST APIs
 Development
+Git
+GitHub
+ESLint
+Prettier
+Vercel
+🏗 Architecture
+Client (Next.js)
+
         │
+
         ▼
-Pull Request
+
+Authentication (Supabase Auth)
+
         │
+
         ▼
-Code Review
+
+REST APIs / Edge Functions
+
         │
+
         ▼
-Testing
+
+PostgreSQL Database
+
         │
+
         ▼
-Production
-```
 
----
+Storage + Real-time Services
+💡 Engineering Highlights
 
-# 🧪 Testing
+✔ Modular Component Architecture
 
-Run unit tests
+✔ Type-Safe Development
 
-```bash
-npm test
-```
+✔ Responsive Design
 
-Run lint
+✔ Authentication & Authorization
 
-```bash
-npm run lint
-```
+✔ Database Normalization
 
-Type check
+✔ Secure API Design
 
-```bash
-npm run type-check
-```
+✔ Performance Optimization
 
----
+✔ Production Folder Structure
 
-# 📌 Roadmap
+✔ Scalable State Management
 
-- [x] Authentication
-- [x] User Dashboard
-- [x] Recruiter Dashboard
-- [x] Job Posting
-- [x] Applications
-- [x] Resume Upload
-- [ ] AI Resume Review
-- [ ] AI Job Matching
-- [ ] Resume Score
-- [ ] Interview Scheduler
-- [ ] Email Notifications
-- [ ] Mobile App
-- [ ] Analytics Dashboard
+✔ Modern UI/UX Principles
 
----
+📂 Project Structure
+app/
+components/
+hooks/
+lib/
+services/
+supabase/
+types/
+public/
+middleware.ts
+🚀 Getting Started
+git clone https://github.com/agnitra/jobsphere.git
 
+cd jobsphere
+
+npm install
+
+npm run dev
+📈 Planned Features
+AI Resume Analyzer
+ATS Resume Score
+AI Job Recommendation Engine
+AI Cover Letter Generator
+Interview Scheduler
+Email Notifications
+Company Reviews
+Salary Insights
+Resume Versioning
+📚 What This Project Demonstrates
+
+This project reflects practical knowledge in:
+
+Frontend Engineering
+Component Design
+REST API Integration
+Authentication
+Database Design
+Full-Stack Development
+Clean Code Principles
+Scalable Folder Organization
+Responsive Design
+Performance Optimization
+👨‍💼 About Me
+
+I'm Agnitra, a Computer Science Engineering graduate passionate about building scalable, user-centric web applications.
+
+I'm currently seeking opportunities as a:
+
+Frontend Developer
+React Developer
+Next.js Developer
+Full-Stack JavaScript Developer
+
+I'm always open to collaborating on impactful products and challenging engineering problems.
