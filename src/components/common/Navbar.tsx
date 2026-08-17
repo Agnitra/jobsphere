@@ -7,13 +7,8 @@ import { useAuthStore } from '@/store/auth.store';
 import { useToastStore } from '@/store/ui.store';
 import { authApi } from '@/lib/api/auth';
 import { cn, getInitials } from '@/lib/utils';
-<<<<<<< HEAD
 import { Menu, X, ChevronDown, LogOut, LayoutDashboard } from 'lucide-react';
-import Button from '@/components/ui/Button';
-=======
-import { Briefcase, Menu, X, ChevronDown, LogOut, LayoutDashboard } from 'lucide-react';
 import Button, { buttonVariants } from '@/components/ui/Button';
->>>>>>> 5ed0a20caeed8719b5b441aed02293a4336474ad
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 import Logo from '@/components/common/Logo';
 
@@ -305,7 +300,6 @@ export default function Navbar() {
                   </>
                 )}
               </div>
-            </div>
             </div>
           </div>
         )}
