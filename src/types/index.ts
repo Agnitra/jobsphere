@@ -44,12 +44,17 @@ export type JobStatus = 'active' | 'paused' | 'closed' | 'draft';
 export interface Company {
   id: string;
   name: string;
+  slug?: string;
   logoUrl?: string;
   website?: string;
   industry: string;
   size: string;
   location: string;
   description?: string;
+}
+
+export interface CompanyWithOpenRoles extends Company {
+  openRoles: number;
 }
 
 export interface Job {
