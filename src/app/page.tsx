@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import JobCard from '@/components/jobs/JobCard';
-import Button from '@/components/ui/Button';
+import { buttonVariants } from '@/components/ui/Button';
 import { Job } from '@/types';
 import { serverApiGet } from '@/lib/api/server';
 import {
@@ -79,15 +79,12 @@ export default async function HomePage() {
             </p>
 
             <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-              <Link href="/jobs">
-                <Button size="lg" rightIcon={<ArrowRight className="h-5 w-5" />}>
-                  Browse All Jobs
-                </Button>
+              <Link href="/jobs" className={buttonVariants({ size: 'lg' })}>
+                Browse All Jobs
+                <ArrowRight className="h-5 w-5" />
               </Link>
-              <Link href="/register">
-                <Button variant="outline" size="lg">
-                  Post a Job
-                </Button>
+              <Link href="/register" className={buttonVariants({ variant: 'outline', size: 'lg' })}>
+                Post a Job
               </Link>
             </div>
 
@@ -107,7 +104,6 @@ export default async function HomePage() {
                   className="w-full bg-transparent text-sm text-foreground placeholder:text-muted-foreground/60 focus:outline-none"
                 />
               </div>
-
               <div className="flex flex-1 items-center gap-2.5 rounded-xl bg-muted px-4 py-3 sm:py-2.5 min-h-[44px]">
                 <MapPin className="h-5 w-5 shrink-0 text-muted-foreground" />
                 <input
@@ -118,9 +114,12 @@ export default async function HomePage() {
                 />
               </div>
 
-              <Button type="submit" size="lg" className="w-full sm:w-auto px-6 py-3 sm:py-2.5 min-h-[44px] justify-center shadow-sm">
+              <button
+                type="submit"
+                className={buttonVariants({ size: 'lg', className: 'w-full sm:w-auto px-6 py-3 sm:py-2.5 min-h-[44px] justify-center shadow-sm cursor-pointer' })}
+              >
                 Search Jobs
-              </Button>
+              </button>
             </form>
             <p className="mt-3.5 text-center text-xs text-muted-foreground">
               Popular: <Link href="/jobs?search=React" className="hover:text-primary transition-colors">React</Link> · <Link href="/jobs?search=TypeScript" className="hover:text-primary transition-colors">TypeScript</Link> · <Link href="/jobs?location=Remote" className="hover:text-primary transition-colors">Remote</Link> · <Link href="/jobs?search=Senior" className="hover:text-primary transition-colors">Senior</Link> · <Link href="/jobs?search=Design" className="hover:text-primary transition-colors">Design</Link>
@@ -165,10 +164,9 @@ export default async function HomePage() {
           </div>
 
           <div className="mt-8 flex justify-center sm:hidden">
-            <Link href="/jobs">
-              <Button variant="outline" rightIcon={<ArrowRight className="h-4 w-4" />}>
-                View all jobs
-              </Button>
+            <Link href="/jobs" className={buttonVariants({ variant: 'outline' })}>
+              View all jobs
+              <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
@@ -211,23 +209,17 @@ export default async function HomePage() {
               Join 2 million professionals already using Jobsphere.
             </p>
             <div className="relative mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-              <Link href="/register">
-                <Button
-                  variant="secondary"
-                  size="lg"
-                  className="border-0 bg-background text-violet-700 shadow-none hover:bg-muted"
-                >
-                  Create Free Account
-                </Button>
+              <Link
+                href="/register"
+                className={buttonVariants({ variant: 'secondary', size: 'lg', className: 'border-0 bg-background text-violet-700 shadow-none hover:bg-muted' })}
+              >
+                Create Free Account
               </Link>
-              <Link href="/jobs">
-                <Button
-                  variant="ghost"
-                  size="lg"
-                  className="text-violet-200 hover:bg-background/10 hover:text-foreground"
-                >
-                  Browse Jobs
-                </Button>
+              <Link
+                href="/jobs"
+                className={buttonVariants({ variant: 'ghost', size: 'lg', className: 'text-violet-200 hover:bg-background/10 hover:text-foreground' })}
+              >
+                Browse Jobs
               </Link>
             </div>
           </div>

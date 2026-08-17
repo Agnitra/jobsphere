@@ -7,8 +7,13 @@ import { useAuthStore } from '@/store/auth.store';
 import { useToastStore } from '@/store/ui.store';
 import { authApi } from '@/lib/api/auth';
 import { cn, getInitials } from '@/lib/utils';
+<<<<<<< HEAD
 import { Menu, X, ChevronDown, LogOut, LayoutDashboard } from 'lucide-react';
 import Button from '@/components/ui/Button';
+=======
+import { Briefcase, Menu, X, ChevronDown, LogOut, LayoutDashboard } from 'lucide-react';
+import Button, { buttonVariants } from '@/components/ui/Button';
+>>>>>>> 5ed0a20caeed8719b5b441aed02293a4336474ad
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 import Logo from '@/components/common/Logo';
 
@@ -177,15 +182,17 @@ export default function Navbar() {
               </div>
             ) : (
               <div className="flex items-center gap-2 ml-2">
-                <Link href="/login">
-                  <Button variant="ghost" size="sm" className="font-semibold text-muted-foreground hover:text-foreground">
-                    Sign in
-                  </Button>
+                <Link
+                  href="/login"
+                  className={buttonVariants({ variant: 'ghost', size: 'sm', className: 'font-semibold text-muted-foreground hover:text-foreground' })}
+                >
+                  Sign in
                 </Link>
-                <Link href="/register">
-                  <Button size="sm" className="font-semibold shadow-sm hover:-translate-y-0.5 transition-transform">
-                    Get Started
-                  </Button>
+                <Link
+                  href="/register"
+                  className={buttonVariants({ size: 'sm', className: 'font-semibold shadow-sm hover:-translate-y-0.5 transition-transform' })}
+                >
+                  Get Started
                 </Link>
               </div>
             )}
@@ -268,10 +275,12 @@ export default function Navbar() {
                         <p className="truncate text-[10px] text-muted-foreground">{user.email}</p>
                       </div>
                     </div>
-                    <Link href={`/dashboard/${user.role}`} onClick={() => setMobileOpen(false)}>
-                      <Button variant="secondary" size="sm" className="w-full justify-center">
-                        Dashboard
-                      </Button>
+                    <Link
+                      href={`/dashboard/${user.role}`}
+                      onClick={() => setMobileOpen(false)}
+                      className={buttonVariants({ variant: 'secondary', size: 'sm', className: 'w-full justify-center' })}
+                    >
+                      Dashboard
                     </Link>
                     <Button variant="danger" size="sm" onClick={handleLogout} className="w-full justify-center">
                       Sign out
@@ -279,19 +288,24 @@ export default function Navbar() {
                   </>
                 ) : (
                   <>
-                    <Link href="/login" onClick={() => setMobileOpen(false)}>
-                      <Button variant="ghost" size="sm" className="w-full justify-center font-semibold text-muted-foreground hover:text-foreground hover:bg-muted">
-                        Sign in
-                      </Button>
+                    <Link
+                      href="/login"
+                      onClick={() => setMobileOpen(false)}
+                      className={buttonVariants({ variant: 'ghost', size: 'sm', className: 'w-full justify-center font-semibold text-muted-foreground hover:text-foreground hover:bg-muted' })}
+                    >
+                      Sign in
                     </Link>
-                    <Link href="/register" onClick={() => setMobileOpen(false)}>
-                      <Button size="sm" className="w-full justify-center shadow-sm">
-                        Get Started
-                      </Button>
+                    <Link
+                      href="/register"
+                      onClick={() => setMobileOpen(false)}
+                      className={buttonVariants({ size: 'sm', className: 'w-full justify-center shadow-sm' })}
+                    >
+                      Get Started
                     </Link>
                   </>
                 )}
               </div>
+            </div>
             </div>
           </div>
         )}

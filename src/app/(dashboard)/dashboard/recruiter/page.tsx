@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Badge from '@/components/ui/Badge';
-import Button from '@/components/ui/Button';
+import { buttonVariants } from '@/components/ui/Button';
 import RelativeTime from '@/components/common/RelativeTime';
 import { useMyPostedJobs } from '@/lib/hooks/useJobs';
 import { Briefcase, Users, TrendingUp, PlusCircle, Eye, ArrowRight } from 'lucide-react';
@@ -33,8 +33,9 @@ export default function RecruiterDashboard() {
           <h1 className="text-2xl font-bold text-foreground">Recruiter Dashboard</h1>
           <p className="mt-1 text-muted-foreground">Manage your job listings and applicants.</p>
         </div>
-        <Link href="/dashboard/recruiter/post">
-          <Button leftIcon={<PlusCircle className="h-4 w-4" />}>Post a Job</Button>
+        <Link href="/dashboard/recruiter/post" className={buttonVariants()}>
+          <PlusCircle className="h-4 w-4 mr-2" />
+          Post a Job
         </Link>
       </div>
 
@@ -71,8 +72,8 @@ export default function RecruiterDashboard() {
           <div className="flex flex-col items-center justify-center rounded-2xl border border-border bg-background/30 py-16 text-center">
             <Briefcase className="mx-auto mb-3 h-10 w-10 text-slate-600" />
             <p className="text-muted-foreground">No jobs posted yet.</p>
-            <Link href="/dashboard/recruiter/post" className="mt-4">
-              <Button size="sm">Post Your First Job</Button>
+            <Link href="/dashboard/recruiter/post" className={buttonVariants({ size: 'sm', className: 'mt-4' })}>
+              Post Your First Job
             </Link>
           </div>
         ) : (
@@ -95,10 +96,12 @@ export default function RecruiterDashboard() {
                 <Badge variant={job.status === 'active' ? 'success' : 'default'} dot>
                   {job.status}
                 </Badge>
-                <Link href={`/dashboard/recruiter/applicants?job=${job.id}`}>
-                  <Button variant="ghost" size="sm" leftIcon={<Eye className="h-4 w-4" />}>
-                    Applicants
-                  </Button>
+                <Link
+                  href={`/dashboard/recruiter/applicants?job=${job.id}`}
+                  className={buttonVariants({ variant: 'ghost', size: 'sm' })}
+                >
+                  <Eye className="h-4 w-4 mr-1.5" />
+                  Applicants
                 </Link>
               </div>
             ))}

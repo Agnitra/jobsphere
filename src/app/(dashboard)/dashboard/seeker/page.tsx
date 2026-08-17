@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import JobCard from '@/components/jobs/JobCard';
 import Badge from '@/components/ui/Badge';
-import Button from '@/components/ui/Button';
+import { buttonVariants } from '@/components/ui/Button';
 import RelativeTime from '@/components/common/RelativeTime';
 import { useMyApplications } from '@/lib/hooks/useApplications';
 import { useJobs } from '@/lib/hooks/useJobs';
@@ -90,10 +90,8 @@ export default function SeekerDashboard() {
           <div className="rounded-2xl border border-border bg-background/30 py-12 text-center">
             <Briefcase className="mx-auto mb-3 h-10 w-10 text-slate-600" />
             <p className="text-muted-foreground">No applications yet.</p>
-            <Link href="/jobs" className="mt-4 inline-block">
-              <Button size="sm" variant="outline">
-                Browse Jobs
-              </Button>
+            <Link href="/jobs" className={buttonVariants({ variant: 'outline', size: 'sm', className: 'mt-4' })}>
+              Browse Jobs
             </Link>
           </div>
         ) : (
