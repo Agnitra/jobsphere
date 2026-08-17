@@ -1,0 +1,33 @@
+<svg width="32" height="32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="faviconGradient" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stopColor="#4f46e5" />
+      <stop offset="45%" stopColor="#7c3aed" />
+      <stop offset="100%" stopColor="#9333ea" />
+    </linearGradient>
+    <linearGradient id="faviconHandleGradient" x1="34" y1="4" x2="66" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stopColor="#6366f1" />
+      <stop offset="100%" stopColor="#7c3aed" />
+    </linearGradient>
+  </defs>
+
+  <!-- Handle -->
+  <path d="M36 18V12C36 8.68629 38.6863 6 42 6H58C61.3137 6 64 8.68629 64 12V18" stroke="url(#faviconHandleGradient)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Briefcase Top -->
+  <path d="M10 24C10 18.4772 14.4772 14 20 14H80C85.5228 14 90 18.4772 90 24V42H10V24Z" fill="url(#faviconGradient)" />
+
+  <!-- Globe Sphere Bottom -->
+  <path d="M10 42H90C90 64.0914 72.0914 82 50 82C27.9086 82 10 64.0914 10 42Z" fill="url(#faviconGradient)" />
+
+  <!-- Globe Grid Lines -->
+  <path d="M50 42V82" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-opacity="0.9" />
+  <path d="M28 42C28 58 38 72 50 82" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-opacity="0.9" />
+  <path d="M72 42C72 58 62 72 50 82" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-opacity="0.9" />
+  <path d="M13 56C23 64 36 68 50 68C64 68 77 64 87 56" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-opacity="0.9" />
+  <line x1="10" y1="42" x2="90" y2="42" stroke="#ffffff" stroke-width="3" stroke-opacity="0.5" />
+
+  <!-- Central Lock -->
+  <rect x="42" y="34" width="16" height="16" rx="3.5" fill="#ffffff" />
+  <rect x="46.5" y="38.5" width="7" height="7" rx="1.5" fill="#7c3aed" />
+</svg>

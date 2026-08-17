@@ -13,6 +13,7 @@ import {
   Zap,
   CheckCircle,
   Search,
+  MapPin,
 } from 'lucide-react';
 
 export const metadata: Metadata = {
@@ -66,13 +67,13 @@ export default async function HomePage() {
               <span>50,000+ jobs added this week</span>
             </div>
 
-            <h1 className="text-5xl font-bold leading-tight tracking-tight text-foreground sm:text-6xl lg:text-7xl">
+            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold leading-tight tracking-tight text-foreground">
               Find Your Next
               <br />
               <span className="gradient-text">Career Move</span>
             </h1>
 
-            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+            <p className="mx-auto mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-muted-foreground">
               Connect with world-class companies hiring right now. From remote-first startups to
               Fortune 500 enterprises - your dream job is one search away.
             </p>
@@ -95,20 +96,34 @@ export default async function HomePage() {
             </p>
           </div>
 
-          <div className="mx-auto mt-14 max-w-2xl">
-            <div className="flex gap-2 rounded-2xl border border-border/60 bg-background/80 p-2 backdrop-blur-xl">
-              <div className="flex flex-1 items-center gap-2 rounded-xl bg-muted px-4 py-2.5">
-                <Search className="h-4 w-4 shrink-0 text-muted" />
-                <span className="text-sm text-muted">Search jobs, skills, companies...</span>
+          <div className="mx-auto mt-14 max-w-3xl">
+            <form action="/jobs" method="GET" className="flex flex-col gap-3 rounded-2xl border border-border/60 bg-background/80 p-3 backdrop-blur-xl sm:flex-row sm:gap-2 sm:p-2">
+              <div className="flex flex-1 items-center gap-2.5 rounded-xl bg-muted px-4 py-3 sm:py-2.5 min-h-[44px]">
+                <Search className="h-5 w-5 shrink-0 text-muted-foreground" />
+                <input
+                  type="text"
+                  name="search"
+                  placeholder="Search jobs, skills, companies..."
+                  className="w-full bg-transparent text-sm text-foreground placeholder:text-muted-foreground/60 focus:outline-none"
+                />
               </div>
-              <Link href="/jobs">
-                <Button size="sm" className="h-full px-5">
-                  Search
-                </Button>
-              </Link>
-            </div>
-            <p className="mt-3 text-center text-xs text-slate-600">
-              Popular: React · TypeScript · Remote · Senior · Design
+
+              <div className="flex flex-1 items-center gap-2.5 rounded-xl bg-muted px-4 py-3 sm:py-2.5 min-h-[44px]">
+                <MapPin className="h-5 w-5 shrink-0 text-muted-foreground" />
+                <input
+                  type="text"
+                  name="location"
+                  placeholder="City, state, or remote"
+                  className="w-full bg-transparent text-sm text-foreground placeholder:text-muted-foreground/60 focus:outline-none"
+                />
+              </div>
+
+              <Button type="submit" size="lg" className="w-full sm:w-auto px-6 py-3 sm:py-2.5 min-h-[44px] justify-center shadow-sm">
+                Search Jobs
+              </Button>
+            </form>
+            <p className="mt-3.5 text-center text-xs text-muted-foreground">
+              Popular: <Link href="/jobs?search=React" className="hover:text-primary transition-colors">React</Link> · <Link href="/jobs?search=TypeScript" className="hover:text-primary transition-colors">TypeScript</Link> · <Link href="/jobs?location=Remote" className="hover:text-primary transition-colors">Remote</Link> · <Link href="/jobs?search=Senior" className="hover:text-primary transition-colors">Senior</Link> · <Link href="/jobs?search=Design" className="hover:text-primary transition-colors">Design</Link>
             </p>
           </div>
         </div>

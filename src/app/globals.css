@@ -137,3 +137,106 @@ html {
 .glow-violet {
   box-shadow: 0 0 40px rgba(124, 58, 237, 0.15), 0 0 80px rgba(124, 58, 237, 0.05);
 }
+
+/* ── JobSphere Suitcase Loader Animations ─────────────────────────────────────── */
+@keyframes suitcase-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  30% {
+    transform: translateY(-4px);
+  }
+  70% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes suitcase-lid-open {
+  0%, 18% {
+    transform: perspective(600px) rotateX(0deg);
+  }
+  38%, 62% {
+    transform: perspective(600px) rotateX(-105deg);
+  }
+  82%, 100% {
+    transform: perspective(600px) rotateX(0deg);
+  }
+}
+
+@keyframes suitcase-interior-glow {
+  0%, 20% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  40%, 60% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  80%, 100% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+
+@keyframes suitcase-doc-reveal {
+  0%, 22% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.9);
+  }
+  42%, 58% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1);
+  }
+  78%, 100% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.9);
+  }
+}
+
+@keyframes suitcase-shadow {
+  0%, 100% {
+    transform: scaleX(1);
+    opacity: 0.3;
+  }
+  38%, 62% {
+    transform: scaleX(0.85);
+    opacity: 0.15;
+  }
+}
+
+.animate-suitcase-float {
+  animation: suitcase-float 2.4s ease-in-out infinite;
+}
+
+.animate-suitcase-lid {
+  transform-origin: 50% 100%;
+  transform-style: preserve-3d;
+  animation: suitcase-lid-open 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-suitcase-glow {
+  transform-origin: center center;
+  animation: suitcase-interior-glow 2.4s ease-in-out infinite;
+}
+
+.animate-suitcase-doc {
+  transform-origin: center bottom;
+  animation: suitcase-doc-reveal 2.4s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+}
+
+.animate-suitcase-shadow {
+  transform-origin: center center;
+  animation: suitcase-shadow 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-suitcase-float,
+  .animate-suitcase-lid,
+  .animate-suitcase-glow,
+  .animate-suitcase-doc,
+  .animate-suitcase-shadow {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+

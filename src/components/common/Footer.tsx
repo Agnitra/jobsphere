@@ -1,6 +1,6 @@
 import Link from 'next/link';
-import { Briefcase } from 'lucide-react';
 import CurrentYear from './CurrentYear';
+import Logo from '@/components/common/Logo';
 
 function GithubIcon() {
   return (
@@ -18,33 +18,41 @@ function XIcon() {
   );
 }
 
-function LinkedinIcon() {
+function LinkedInIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
-      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.2a1.64 1.64 0 0 0-1.66 1.63 1.63 1.63 0 0 0 1.66 1.63 1.63 1.63 0 0 0 1.64-1.63A1.64 1.64 0 0 0 7.83 6.2z" />
     </svg>
   );
 }
 
-const SOCIAL_ICONS = [GithubIcon, XIcon, LinkedinIcon];
-
 const FOOTER_LINKS = {
-  Product: [
+  candidates: [
     { label: 'Browse Jobs', href: '/jobs' },
     { label: 'Companies', href: '/companies' },
-    { label: 'Post a Job', href: '/register' },
+    { label: 'Salary Guide', href: '/help' },
+    { label: 'Career Advice', href: '/blog' },
   ],
-  Company: [
-    { label: 'About', href: '/about' },
+  employers: [
+    { label: 'Post a Job', href: '/register' },
+    { label: 'Search Candidates', href: '/login' },
+    { label: 'Hiring Solutions', href: '/about' },
+    { label: 'Pricing Plans', href: '/careers' },
+  ],
+  company: [
+    { label: 'About Us', href: '/about' },
     { label: 'Careers', href: '/careers' },
     { label: 'Blog', href: '/blog' },
+    { label: 'Contact', href: '/help' },
   ],
-  Support: [
-    { label: 'Help Center', href: '/help' },
+  legal: [
     { label: 'Privacy Policy', href: '/privacy' },
     { label: 'Terms of Service', href: '/terms' },
+    { label: 'Security & Compliance', href: '/privacy' },
   ],
 };
+
+const SOCIAL_ICONS = [GithubIcon, XIcon, LinkedInIcon];
 
 export default function Footer() {
   return (
@@ -54,14 +62,7 @@ export default function Footer() {
           
           {/* Column 1: Brand & Social */}
           <div className="lg:col-span-2">
-            <Link href="/" className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary shadow-sm">
-                <Briefcase className="h-4 w-4 text-white" />
-              </div>
-              <span className="text-lg font-bold text-foreground">
-                Job<span className="text-primary">sphere</span>
-              </span>
-            </Link>
+            <Logo size="md" />
             
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
               The enterprise-grade job portal connecting top tier engineering and design talent with world-class companies. 
@@ -82,13 +83,13 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Columns 2-4: Structured Links */}
+          {/* Columns 2-5: Structured Links */}
           {Object.entries(FOOTER_LINKS).map(([group, links]) => (
             <div key={group}>
-              <h4 className="font-semibold text-foreground tracking-tight">{group}</h4>
+              <h4 className="font-semibold text-foreground tracking-tight capitalize">{group}</h4>
               <ul className="mt-6 flex flex-col gap-3.5">
                 {links.map((link) => (
-                  <li key={link.href}>
+                  <li key={`${group}-${link.label}`}>
                     <Link
                       href={link.href}
                       className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"

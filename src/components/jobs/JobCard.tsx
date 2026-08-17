@@ -57,8 +57,8 @@ export default function JobCard({ job, className, compact }: JobCardProps) {
       )}
       aria-label={`${job.title} at ${job.company.name}`}
     >
-      {/* Absolute Save Button */}
-      <div className="absolute right-5 top-5 z-10 transition-transform hover:scale-105">
+      {/* Absolute Save Button (Desktop Only) */}
+      <div className="hidden sm:block absolute right-5 top-5 z-10 transition-transform hover:scale-105">
         <SaveJobButton jobId={job.id} />
       </div>
 
@@ -66,47 +66,53 @@ export default function JobCard({ job, className, compact }: JobCardProps) {
         href={`/jobs/${job.id}`}
         className="block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
       >
-        <div className="flex items-start gap-4 sm:gap-5">
-          <CompanyAvatar name={job.company.name} index={job.company.id.charCodeAt(1)} />
+        <div className="flex flex-col sm:flex-row items-start gap-4 sm:gap-5">
+          <div className="flex items-center justify-between w-full sm:w-auto shrink-0">
+            <CompanyAvatar name={job.company.name} index={job.company.id.charCodeAt(1)} />
+            {/* Mobile bookmark button inside header instead of absolute */}
+            <div className="sm:hidden">
+              <SaveJobButton jobId={job.id} />
+            </div>
+          </div>
 
-          <div className="min-w-0 flex-1">
+          <div className="min-w-0 flex-1 w-full">
             {/* Title & Company */}
-            <div className="pr-12">
-              <div className="mb-1.5 flex items-center gap-2">
+            <div className="sm:pr-12 w-full">
+              <div className="mb-1.5 flex items-center flex-wrap gap-2">
                 <span className="text-sm font-semibold text-violet-600 dark:text-violet-400">
                   {job.company.name}
                 </span>
-                {job.isFeatured && (
+                {job.isFeatured ? (
                   <Badge variant="purple" dot className="py-0 text-[10px] uppercase tracking-wider">
                     Featured
                   </Badge>
-                )}
+                ) : null}
               </div>
-              <h3 className="truncate text-lg sm:text-xl font-bold text-foreground transition-colors group-hover/card:text-violet-600 dark:group-hover/card:text-violet-400">
+              <h3 className="text-lg sm:text-xl font-bold text-foreground transition-colors group-hover/card:text-violet-600 dark:group-hover/card:text-violet-400 break-words">
                 {job.title}
               </h3>
             </div>
 
             {/* Metadata */}
             {!compact && (
-              <div className="mt-3 flex flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-2 text-sm text-muted-foreground">
+              <div className="mt-3 flex flex-col sm:flex-row sm:items-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
                 <span className="flex items-center gap-1.5">
-                  <MapPin className="h-4 w-4 shrink-0 text-muted-foreground/70" />
-                  <span className="truncate max-w-[140px] sm:max-w-none">{job.location}</span>
+                  <MapPin className="h-4 w-4 shrink-0 text-violet-400/80" />
+                  <span className="truncate">{job.location}</span>
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <Briefcase className="h-4 w-4 shrink-0 text-muted-foreground/70" />
+                  <Briefcase className="h-4 w-4 shrink-0 text-violet-400/80" />
                   <span className="capitalize">{job.type.replace('-', ' ')}</span>
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <Clock className="h-4 w-4 shrink-0 text-muted-foreground/70" />
+                  <Clock className="h-4 w-4 shrink-0 text-violet-400/80" />
                   <RelativeTime date={job.postedAt} />
                 </span>
               </div>
             )}
 
             {/* Tags & Salary */}
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-border/60 pt-4">
+            <div className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-border/60 pt-4">
               <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
                 <Badge variant={JOB_TYPE_VARIANT[job.type] ?? 'default'} className="bg-background border-border/80">
                   {job.experienceLevel}
@@ -133,7 +139,7 @@ export default function JobCard({ job, className, compact }: JobCardProps) {
               </div>
 
               {(job.salaryMin || job.salaryMax) && (
-                <div className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500/10 px-3 py-1.5 text-sm font-semibold text-emerald-600 dark:text-emerald-400">
+                <div className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500/10 px-3 py-1.5 text-sm font-semibold text-emerald-600 dark:text-emerald-400 self-start sm:self-auto">
                   {formatSalary(job.salaryMin, job.salaryMax, job.currency)}
                 </div>
               )}

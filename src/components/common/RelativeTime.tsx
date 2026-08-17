@@ -1,10 +1,10 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
-import { formatDate, timeAgo } from '@/lib/utils';
+import { formatDate, formatRelativeTime } from '@/lib/utils';
 
 interface RelativeTimeProps {
-  date: string;
+  date?: string | null;
   className?: string;
 }
 
@@ -13,5 +13,13 @@ const emptySubscribe = () => () => undefined;
 export default function RelativeTime({ date, className }: RelativeTimeProps) {
   const isHydrated = useSyncExternalStore(emptySubscribe, () => true, () => false);
 
-  return <span className={className}>{isHydrated ? timeAgo(date) : formatDate(date)}</span>;
+  if (!date) {
+    return <span className={className}>Recently posted</span>;
+  }
+
+  return (
+    <span className={className}>
+      {isHydrated ? formatRelativeTime(date) : formatDate(date)}
+    </span>
+  );
 }

@@ -32,6 +32,7 @@ export interface RegisterCredentials {
 export interface AuthResponse {
   user: User;
   token: string;
+  refreshToken?: string;
 }
 
 // ─── Job ─────────────────────────────────────────────────────────────────────
@@ -71,6 +72,8 @@ export interface Job {
   postedAt: string;
   deadline?: string;
   recruiter: string; // user id
+  source?: string;
+  sourceUrl?: string;
 }
 
 export interface JobFilters {

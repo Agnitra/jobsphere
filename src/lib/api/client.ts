@@ -79,7 +79,11 @@ apiClient.interceptors.response.use(
           window.location.assign('/login');
         }
       }
-    } else if (error.response?.status === 401) {
+    } else if (
+      error.response?.status === 401 &&
+      !originalRequest?.url?.includes('/auth/login') &&
+      !originalRequest?.url?.includes('/auth/register')
+    ) {
       Cookies.remove('auth_token');
       Cookies.remove('auth_role');
       if (typeof window !== 'undefined') {

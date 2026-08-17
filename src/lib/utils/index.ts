@@ -20,27 +20,83 @@ export function formatSalary(min?: number, max?: number, currency = 'USD'): stri
   return `Up to ${fmt(max!)}`;
 }
 
-export function formatDate(dateStr: string): string {
+export function formatDate(dateStr?: string | null): string {
+  if (!dateStr) return 'Recently posted';
+  const d = new Date(dateStr);
+  if (Number.isNaN(d.getTime())) return 'Recently posted';
+
   return new Intl.DateTimeFormat('en-US', {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
     timeZone: 'UTC',
-  }).format(new Date(dateStr));
+  }).format(d);
 }
 
-export function timeAgo(dateStr: string): string {
-  const diff = Date.now() - new Date(dateStr).getTime();
-  const minutes = Math.floor(diff / 60000);
-  const hours = Math.floor(minutes / 60);
-  const days = Math.floor(hours / 24);
+export function formatRelativeTime(dateInput?: string | number | Date | null): string {
+  if (!dateInput) {
+    return 'Recently posted';
+  }
 
-  if (days > 0) return `${days}d ago`;
-  if (hours > 0) return `${hours}h ago`;
-  if (minutes > 0) return `${minutes}m ago`;
+  const date =
+    typeof dateInput === 'string' || typeof dateInput === 'number'
+      ? new Date(dateInput)
+      : dateInput;
 
-  return 'Just now';
+  const timestamp = date.getTime();
+  if (Number.isNaN(timestamp)) {
+    return 'Recently posted';
+  }
+
+  const now = Date.now();
+  const diffMs = now - timestamp;
+
+  // For future or near-instant timestamps due to slight clock drift
+  if (diffMs < 0 && diffMs > -60000) {
+    return 'Just now';
+  }
+
+  const diffSec = Math.floor(diffMs / 1000);
+  const diffMin = Math.floor(diffSec / 60);
+  const diffHour = Math.floor(diffMin / 60);
+  const diffDay = Math.floor(diffHour / 24);
+  const diffWeek = Math.floor(diffDay / 7);
+  const diffMonth = Math.floor(diffDay / 30);
+  const diffYear = Math.floor(diffDay / 365);
+
+  if (diffSec < 60) {
+    return 'Just now';
+  }
+
+  if (diffMin < 60) {
+    return `${diffMin} ${diffMin === 1 ? 'minute' : 'minutes'} ago`;
+  }
+
+  if (diffHour < 24) {
+    return `${diffHour} ${diffHour === 1 ? 'hour' : 'hours'} ago`;
+  }
+
+  if (diffDay === 1) {
+    return 'Yesterday';
+  }
+
+  if (diffDay < 7) {
+    return `${diffDay} days ago`;
+  }
+
+  if (diffDay < 30) {
+    return `${diffWeek} ${diffWeek === 1 ? 'week' : 'weeks'} ago`;
+  }
+
+  if (diffMonth < 12) {
+    return `${diffMonth} ${diffMonth === 1 ? 'month' : 'months'} ago`;
+  }
+
+  return `${diffYear} ${diffYear === 1 ? 'year' : 'years'} ago`;
 }
+
+// Alias for backwards compatibility
+export const timeAgo = formatRelativeTime;
 
 export function slugify(text: string): string {
   return text

@@ -43,7 +43,7 @@ export default function DashboardSidebar() {
   };
 
   return (
-    <aside className="flex h-full w-60 flex-col border-r border-border bg-background">
+    <aside className="hidden md:flex h-full w-60 flex-col border-r border-border bg-background">
       <div className="border-b border-border p-4">
         <div className="flex items-center gap-3">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-600 text-sm font-bold text-foreground">

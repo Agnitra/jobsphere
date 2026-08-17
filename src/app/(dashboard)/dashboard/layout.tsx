@@ -1,4 +1,4 @@
-import DashboardSidebar from '@/components/dashboard/DashboardSidebar';
+import DashboardLayoutClient from '@/components/dashboard/DashboardLayoutClient';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -7,12 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="flex h-[calc(100vh-4rem)] overflow-hidden">
-      <DashboardSidebar />
-      <div className="flex-1 overflow-y-auto bg-background">
-        <div className="p-6 lg:p-8">{children}</div>
-      </div>
-    </div>
-  );
+  return <DashboardLayoutClient>{children}</DashboardLayoutClient>;
 }

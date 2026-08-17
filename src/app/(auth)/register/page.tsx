@@ -11,7 +11,8 @@ import { registerSchema, RegisterFormData } from '@/lib/utils/validations';
 import { authApi } from '@/lib/api/auth';
 import { useAuthStore } from '@/store/auth.store';
 import { useToastStore } from '@/store/ui.store';
-import { Briefcase, Mail, Lock, User, ArrowRight } from 'lucide-react';
+import { Mail, Lock, User, ArrowRight } from 'lucide-react';
+import { LogoIcon } from '@/components/common/Logo';
 
 export default function RegisterPage() {
   const { setAuth } = useAuthStore();
@@ -43,17 +44,23 @@ export default function RegisterPage() {
       setAuth(user, token);
       addToast({ type: 'success', message: `Welcome to Jobsphere, ${user.name}!` });
       router.push(`/dashboard/${user.role}`);
-    } catch {
-      addToast({ type: 'error', message: 'Unable to create your account. Please try again.' });
+    } catch (err: unknown) {
+      const apiErr = err as { response?: { data?: { message?: string; errors?: string[] } }; message?: string };
+      const errorMsg =
+        apiErr.response?.data?.message ||
+        apiErr.response?.data?.errors?.[0] ||
+        apiErr.message ||
+        'Unable to create your account. Please try again.';
+      addToast({ type: 'error', message: errorMsg });
     }
   };
 
   return (
-    <div className="rounded-3xl border border-border bg-background/80 p-8 shadow-2xl shadow-black/40 backdrop-blur-xl">
+    <div className="rounded-2xl sm:rounded-3xl border border-border bg-background/80 p-5 sm:p-8 shadow-2xl shadow-black/40 backdrop-blur-xl">
       <div className="mb-8 flex flex-col items-center gap-3">
-        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-600 shadow-lg shadow-violet-500/30">
-          <Briefcase className="h-6 w-6 text-foreground" />
-        </div>
+        <Link href="/" className="transition-transform duration-300 hover:scale-105">
+          <LogoIcon size={56} />
+        </Link>
         <div className="text-center">
           <h1 className="text-2xl font-bold text-foreground">Create your account</h1>
           <p className="mt-1 text-sm text-muted-foreground">Join 2 million professionals on Jobsphere</p>
