@@ -72,6 +72,7 @@ export interface Job {
   postedAt: string;
   deadline?: string;
   recruiter: string; // user id
+  externalId?: string;
   source?: string;
   sourceUrl?: string;
 }

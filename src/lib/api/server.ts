@@ -1,4 +1,9 @@
-export const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api/v1';
+import { getFeaturedJobs, getJobById } from '@/lib/services/job.service';
+import { getCompanies } from '@/lib/services/company.service';
+
+export const API_URL =
+  process.env.NEXT_PUBLIC_API_URL ||
+  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}/api/v1` : 'http://localhost:3000/api/v1');
 
 function unwrapApiResponse<T>(payload: T | { success?: boolean; data?: T }): T {
   if (
@@ -14,6 +19,26 @@ function unwrapApiResponse<T>(payload: T | { success?: boolean; data?: T }): T {
 }
 
 export async function serverApiGet<T>(path: string, fallback: T): Promise<T> {
+  // Direct Server-Side Resolution for SSR performance & 100% deployment reliability
+  try {
+    if (path === '/jobs/featured') {
+      const data = await getFeaturedJobs();
+      return (data as unknown) as T;
+    }
+    if (path === '/companies') {
+      const data = await getCompanies();
+      return (data as unknown) as T;
+    }
+    if (path.startsWith('/jobs/')) {
+      const id = path.replace('/jobs/', '');
+      const data = await getJobById(id);
+      return (data as unknown) as T;
+    }
+  } catch (err) {
+    console.warn(`[serverApiGet] Direct service call failed for ${path}:`, err);
+  }
+
+  // Fallback to HTTP fetch if needed
   try {
     const response = await fetch(`${API_URL}${path}`, {
       cache: 'no-store',
